@@ -1,20 +1,20 @@
+from typing import List
+
 class Solution:
+    def combinationSum(self, nums: List[int], target: int) -> List[List[int]]:
+        ans = []
+        subset = []
 
-  def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
-    ans = []
-    path = []
+        def backtrack(i, s):
+            if s > target or i == len(nums):
+                return
+            if s == target:
+                ans.append(subset.copy())
+                return
+            subset.append(nums[i])
+            backtrack(i, s + nums[i])  
+            subset.pop()
+            backtrack(i + 1, s)        
 
-    def backtrack(start, remaining):
-      if remaining == 0:
-        ans.append(path.copy())
-        return
-      if remaining < 0:
-        return
-
-      for i in range(start, len(candidates)):
-        path.append(candidates[i])
-        backtrack(i, remaining - candidates[i])
-        path.pop()
-
-    backtrack(0, target)
-    return ans
+        backtrack(0, 0)
+        return ans
